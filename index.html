@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>GB 7718-2025 保质期到期日计算器（双线版）</title>
+    <title>GB 7718-2025 保质期到期日计算器（双线独立模式）</title>
     <style>
         * {
             margin: 0;
@@ -22,7 +22,7 @@
         }
 
         .calculator-container {
-            width: 700px;
+            width: 800px;
             background: #ffffff;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -85,32 +85,6 @@
             background-color: #337ecc;
         }
 
-        .tabs {
-            display: flex;
-            border-bottom: 1px solid #e4e7ed;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 16px;
-            border: none;
-            background: #f8f9fa;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s;
-            color: #606266;
-        }
-
-        .tab-btn.active {
-            background: #409eff;
-            color: white;
-        }
-
-        .tab-btn:hover:not(.active) {
-            background: #e8f3ff;
-        }
-
         .production-lines {
             display: flex;
             flex-direction: column;
@@ -125,18 +99,47 @@
 
         .line-panel {
             flex: 1;
-            min-width: 280px;
+            min-width: 300px;
             background: #fafafa;
             border-radius: 8px;
             padding: 15px;
             border: 1px solid #e4e7ed;
         }
 
-        .line-panel h4 {
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 15px;
-            color: #409eff;
             border-bottom: 1px dashed #dcdfe6;
             padding-bottom: 8px;
+        }
+
+        .panel-header h4 {
+            color: #409eff;
+            margin: 0;
+        }
+
+        .mode-toggle {
+            display: flex;
+            gap: 5px;
+        }
+
+        .mode-btn {
+            padding: 4px 12px;
+            border: 1px solid #dcdfe6;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+            color: #606266;
+        }
+
+        .mode-btn.active {
+            background: #409eff;
+            color: white;
+            border-color: #409eff;
         }
 
         .form-group {
@@ -223,7 +226,6 @@
             pointer-events: none;
         }
 
-        /* 暗色内容布局：单屏或双屏 */
         .dark-content {
             display: flex;
             justify-content: center;
@@ -262,7 +264,6 @@
             line-height: 1.5;
         }
 
-        /* 双线时缩小字体适配左右 */
         .dark-content.dual .dark-product {
             font-size: 36px;
         }
@@ -310,58 +311,36 @@
             </div>
         </div>
 
-        <div class="tabs">
-            <button class="tab-btn active" data-tab="month">按月计算</button>
-            <button class="tab-btn" data-tab="day">按天计算</button>
-        </div>
-
         <!-- 生产线区域 -->
         <div class="production-lines">
             <!-- 第一条生产线（始终可见） -->
             <div class="line-container" id="line1Container">
                 <div class="line-panel">
-                    <h4>🚀 生产线 1</h4>
-                    <div class="tab-month">
-                        <div class="form-group">
-                            <label class="form-label">生产品相</label>
-                            <input type="text" class="form-input" id="l1-month-product" placeholder="请输入生产品相">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">生产日期</label>
-                            <input type="date" class="form-input" id="l1-month-produce-date">
-                            <div class="tips">格式 YYYY-MM-DD，默认同步系统日期</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期（月）</label>
-                            <input type="number" class="form-input" id="l1-month-value" min="1" placeholder="阿拉伯数字">
-                            <div class="tips">填写错误显示 #VALUE！</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期到期日</label>
-                            <input type="text" class="form-input result-input" id="l1-month-result" readonly placeholder="#VALUE！">
-                            <div class="tips">自动计算，不可修改</div>
+                    <div class="panel-header">
+                        <h4>🚀 生产线 1</h4>
+                        <div class="mode-toggle" id="line1ModeToggle">
+                            <button class="mode-btn active" data-mode="month">按月</button>
+                            <button class="mode-btn" data-mode="day">按天</button>
                         </div>
                     </div>
-                    <div class="tab-day" style="display: none;">
-                        <div class="form-group">
-                            <label class="form-label">生产品相</label>
-                            <input type="text" class="form-input" id="l1-day-product" placeholder="请输入生产品相">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">生产日期</label>
-                            <input type="date" class="form-input" id="l1-day-produce-date">
-                            <div class="tips">格式 YYYY-MM-DD，默认同步系统日期</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期（天）</label>
-                            <input type="number" class="form-input" id="l1-day-value" min="1" placeholder="阿拉伯数字">
-                            <div class="tips">填写错误显示 #VALUE！</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期到期日</label>
-                            <input type="text" class="form-input result-input" id="l1-day-result" readonly placeholder="#VALUE！">
-                            <div class="tips">自动计算，不可修改</div>
-                        </div>
+                    <div class="form-group">
+                        <label class="form-label">生产品相</label>
+                        <input type="text" class="form-input" id="l1-product" placeholder="请输入生产品相">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">生产日期</label>
+                        <input type="date" class="form-input" id="l1-produce-date">
+                        <div class="tips">格式 YYYY-MM-DD，默认同步系统日期</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="l1-value-label">保质期（月）</label>
+                        <input type="number" class="form-input" id="l1-value" min="1" placeholder="请输入阿拉伯数字">
+                        <div class="tips">填写错误显示 #VALUE！</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">保质期到期日</label>
+                        <input type="text" class="form-input result-input" id="l1-result" readonly placeholder="#VALUE！">
+                        <div class="tips">自动计算，不可修改</div>
                     </div>
                 </div>
             </div>
@@ -369,48 +348,31 @@
             <!-- 第二条生产线（初始隐藏） -->
             <div class="line-container" id="line2Container" style="display: none;">
                 <div class="line-panel">
-                    <h4>🚀 生产线 2</h4>
-                    <div class="tab-month">
-                        <div class="form-group">
-                            <label class="form-label">生产品相</label>
-                            <input type="text" class="form-input" id="l2-month-product" placeholder="请输入生产品相">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">生产日期</label>
-                            <input type="date" class="form-input" id="l2-month-produce-date">
-                            <div class="tips">格式 YYYY-MM-DD，默认同步系统日期</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期（月）</label>
-                            <input type="number" class="form-input" id="l2-month-value" min="1" placeholder="阿拉伯数字">
-                            <div class="tips">填写错误显示 #VALUE！</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期到期日</label>
-                            <input type="text" class="form-input result-input" id="l2-month-result" readonly placeholder="#VALUE！">
-                            <div class="tips">自动计算，不可修改</div>
+                    <div class="panel-header">
+                        <h4>🚀 生产线 2</h4>
+                        <div class="mode-toggle" id="line2ModeToggle">
+                            <button class="mode-btn active" data-mode="month">按月</button>
+                            <button class="mode-btn" data-mode="day">按天</button>
                         </div>
                     </div>
-                    <div class="tab-day" style="display: none;">
-                        <div class="form-group">
-                            <label class="form-label">生产品相</label>
-                            <input type="text" class="form-input" id="l2-day-product" placeholder="请输入生产品相">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">生产日期</label>
-                            <input type="date" class="form-input" id="l2-day-produce-date">
-                            <div class="tips">格式 YYYY-MM-DD，默认同步系统日期</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期（天）</label>
-                            <input type="number" class="form-input" id="l2-day-value" min="1" placeholder="阿拉伯数字">
-                            <div class="tips">填写错误显示 #VALUE！</div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">保质期到期日</label>
-                            <input type="text" class="form-input result-input" id="l2-day-result" readonly placeholder="#VALUE！">
-                            <div class="tips">自动计算，不可修改</div>
-                        </div>
+                    <div class="form-group">
+                        <label class="form-label">生产品相</label>
+                        <input type="text" class="form-input" id="l2-product" placeholder="请输入生产品相">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">生产日期</label>
+                        <input type="date" class="form-input" id="l2-produce-date">
+                        <div class="tips">格式 YYYY-MM-DD，默认同步系统日期</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="l2-value-label">保质期（月）</label>
+                        <input type="number" class="form-input" id="l2-value" min="1" placeholder="请输入阿拉伯数字">
+                        <div class="tips">填写错误显示 #VALUE！</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">保质期到期日</label>
+                        <input type="text" class="form-input result-input" id="l2-result" readonly placeholder="#VALUE！">
+                        <div class="tips">自动计算，不可修改</div>
                     </div>
                 </div>
             </div>
@@ -420,7 +382,6 @@
     <script>
         (function() {
             // DOM 元素
-            const tabBtns = document.querySelectorAll('.tab-btn');
             const darkBtn = document.getElementById('darkBtn');
             const darkMode = document.getElementById('darkMode');
             const closeDarkBtn = document.getElementById('closeDarkBtn');
@@ -438,28 +399,29 @@
             const darkExpire2 = document.getElementById('darkExpire2');
 
             // 生产线1 输入元素
-            const l1MonthProduct = document.getElementById('l1-month-product');
-            const l1MonthDate = document.getElementById('l1-month-produce-date');
-            const l1MonthValue = document.getElementById('l1-month-value');
-            const l1MonthResult = document.getElementById('l1-month-result');
-            const l1DayProduct = document.getElementById('l1-day-product');
-            const l1DayDate = document.getElementById('l1-day-produce-date');
-            const l1DayValue = document.getElementById('l1-day-value');
-            const l1DayResult = document.getElementById('l1-day-result');
+            const l1Product = document.getElementById('l1-product');
+            const l1Date = document.getElementById('l1-produce-date');
+            const l1Value = document.getElementById('l1-value');
+            const l1Result = document.getElementById('l1-result');
+            const l1ValueLabel = document.getElementById('l1-value-label');
 
             // 生产线2 输入元素
-            const l2MonthProduct = document.getElementById('l2-month-product');
-            const l2MonthDate = document.getElementById('l2-month-produce-date');
-            const l2MonthValue = document.getElementById('l2-month-value');
-            const l2MonthResult = document.getElementById('l2-month-result');
-            const l2DayProduct = document.getElementById('l2-day-product');
-            const l2DayDate = document.getElementById('l2-day-produce-date');
-            const l2DayValue = document.getElementById('l2-day-value');
-            const l2DayResult = document.getElementById('l2-day-result');
+            const l2Product = document.getElementById('l2-product');
+            const l2Date = document.getElementById('l2-produce-date');
+            const l2Value = document.getElementById('l2-value');
+            const l2Result = document.getElementById('l2-result');
+            const l2ValueLabel = document.getElementById('l2-value-label');
 
-            let isDualLine = false;          // 是否启用双线
-            let currentTab = 'month';        // 当前计算模式
-            let lastAutoSetDate = '';        // 自动日期同步标记
+            // 模式按钮组
+            const line1ModeBtns = document.querySelectorAll('#line1ModeToggle .mode-btn');
+            const line2ModeBtns = document.querySelectorAll('#line2ModeToggle .mode-btn');
+
+            // 当前每条生产线的计算模式 'month' 或 'day'
+            let line1Mode = 'month';
+            let line2Mode = 'month';
+
+            let isDualLine = false;
+            let lastAutoSetDate = '';
 
             // 鼠标隐藏计时器
             let darkMouseTimer = null;
@@ -496,19 +458,17 @@
                 return formatDate(new Date());
             }
 
-            // ---------- 计算逻辑（按月） ----------
+            // ---------- 计算逻辑 ----------
             function calcMonthExpire(dateStr, months) {
                 const date = new Date(dateStr + 'T00:00:00');
                 if (isNaN(date.getTime())) return '#VALUE！';
                 let year = date.getFullYear();
                 let month = date.getMonth();
                 let day = date.getDate();
-
                 let totalMonths = month + months;
                 let targetYear = year + Math.floor(totalMonths / 12);
                 let targetMonth = totalMonths % 12;
                 let lastDay = new Date(targetYear, targetMonth + 1, 0).getDate();
-
                 let expireDate;
                 if (day <= lastDay) {
                     expireDate = new Date(targetYear, targetMonth, day);
@@ -519,7 +479,6 @@
                 return formatDate(expireDate);
             }
 
-            // ---------- 计算逻辑（按天） ----------
             function calcDayExpire(dateStr, days) {
                 const date = new Date(dateStr + 'T00:00:00');
                 if (isNaN(date.getTime())) return '#VALUE！';
@@ -527,80 +486,72 @@
                 return formatDate(date);
             }
 
-            // 更新所有到期日显示
-            function updateAllResults() {
-                // 生产线1
-                if (currentTab === 'month') {
-                    if (l1MonthDate.value && l1MonthValue.value) {
-                        const m = parseInt(l1MonthValue.value);
-                        l1MonthResult.value = (isNaN(m) || m < 1) ? '#VALUE！' : calcMonthExpire(l1MonthDate.value, m);
-                    } else {
-                        l1MonthResult.value = '#VALUE！';
+            // 更新单条生产线的计算结果
+            function updateLineResult(line) {
+                if (line === 1) {
+                    const dateStr = l1Date.value;
+                    const val = parseInt(l1Value.value);
+                    if (!dateStr || isNaN(val) || val < 1) {
+                        l1Result.value = '#VALUE！';
+                        return;
                     }
-                } else {
-                    if (l1DayDate.value && l1DayValue.value) {
-                        const d = parseInt(l1DayValue.value);
-                        l1DayResult.value = (isNaN(d) || d < 1) ? '#VALUE！' : calcDayExpire(l1DayDate.value, d);
+                    if (line1Mode === 'month') {
+                        l1Result.value = calcMonthExpire(dateStr, val);
                     } else {
-                        l1DayResult.value = '#VALUE！';
+                        l1Result.value = calcDayExpire(dateStr, val);
                     }
-                }
-
-                // 生产线2
-                if (isDualLine) {
-                    if (currentTab === 'month') {
-                        if (l2MonthDate.value && l2MonthValue.value) {
-                            const m = parseInt(l2MonthValue.value);
-                            l2MonthResult.value = (isNaN(m) || m < 1) ? '#VALUE！' : calcMonthExpire(l2MonthDate.value, m);
-                        } else {
-                            l2MonthResult.value = '#VALUE！';
-                        }
+                } else if (line === 2) {
+                    const dateStr = l2Date.value;
+                    const val = parseInt(l2Value.value);
+                    if (!dateStr || isNaN(val) || val < 1) {
+                        l2Result.value = '#VALUE！';
+                        return;
+                    }
+                    if (line2Mode === 'month') {
+                        l2Result.value = calcMonthExpire(dateStr, val);
                     } else {
-                        if (l2DayDate.value && l2DayValue.value) {
-                            const d = parseInt(l2DayValue.value);
-                            l2DayResult.value = (isNaN(d) || d < 1) ? '#VALUE！' : calcDayExpire(l2DayDate.value, d);
-                        } else {
-                            l2DayResult.value = '#VALUE！';
-                        }
+                        l2Result.value = calcDayExpire(dateStr, val);
                     }
                 }
                 updateDarkDisplay();
             }
 
-            // ---------- 选项卡切换 ----------
-            function switchTab(tab) {
-                currentTab = tab;
-                tabBtns.forEach(b => b.classList.remove('active'));
-                document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+            function updateAllResults() {
+                updateLineResult(1);
+                if (isDualLine) updateLineResult(2);
+            }
 
-                // 显示/隐藏对应输入区域
-                document.querySelectorAll('.tab-month').forEach(el => el.style.display = tab === 'month' ? 'block' : 'none');
-                document.querySelectorAll('.tab-day').forEach(el => el.style.display = tab === 'day' ? 'block' : 'none');
-
+            // ---------- 模式切换 ----------
+            function setLineMode(line, mode) {
+                if (line === 1) {
+                    line1Mode = mode;
+                    l1ValueLabel.textContent = mode === 'month' ? '保质期（月）' : '保质期（天）';
+                    line1ModeBtns.forEach(btn => btn.classList.remove('active'));
+                    document.querySelector(`#line1ModeToggle .mode-btn[data-mode="${mode}"]`).classList.add('active');
+                } else {
+                    line2Mode = mode;
+                    l2ValueLabel.textContent = mode === 'month' ? '保质期（月）' : '保质期（天）';
+                    line2ModeBtns.forEach(btn => btn.classList.remove('active'));
+                    document.querySelector(`#line2ModeToggle .mode-btn[data-mode="${mode}"]`).classList.add('active');
+                }
                 updateAllResults();
             }
 
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            line1ModeBtns.forEach(btn => {
+                btn.addEventListener('click', () => setLineMode(1, btn.dataset.mode));
+            });
+            line2ModeBtns.forEach(btn => {
+                btn.addEventListener('click', () => setLineMode(2, btn.dataset.mode));
             });
 
             // ---------- 自动同步系统日期 ----------
             function syncSystemDate() {
                 const today = getTodayStr();
-                // 只在用户未手动修改时自动更新
-                if (document.activeElement !== l1MonthDate && (l1MonthDate.value === lastAutoSetDate || l1MonthDate.value === '')) {
-                    if (l1MonthDate.value !== today) l1MonthDate.value = today;
+                if (document.activeElement !== l1Date && (l1Date.value === lastAutoSetDate || l1Date.value === '')) {
+                    if (l1Date.value !== today) l1Date.value = today;
                 }
-                if (document.activeElement !== l1DayDate && (l1DayDate.value === lastAutoSetDate || l1DayDate.value === '')) {
-                    if (l1DayDate.value !== today) l1DayDate.value = today;
-                }
-                if (isDualLine) {
-                    if (document.activeElement !== l2MonthDate && (l2MonthDate.value === lastAutoSetDate || l2MonthDate.value === '')) {
-                        if (l2MonthDate.value !== today) l2MonthDate.value = today;
-                    }
-                    if (document.activeElement !== l2DayDate && (l2DayDate.value === lastAutoSetDate || l2DayDate.value === '')) {
-                        if (l2DayDate.value !== today) l2DayDate.value = today;
-                    }
+                if (isDualLine && document.activeElement !== l2Date && (l2Date.value === lastAutoSetDate || l2Date.value === '')) {
+                    if (l2Date.value !== today) l2Date.value = today;
                 }
                 lastAutoSetDate = today;
                 updateAllResults();
@@ -610,36 +561,16 @@
             function updateDarkDisplay() {
                 if (!darkMode.classList.contains('active')) return;
 
-                // 生产线1 数据
-                let product1, date1, expire1;
-                if (currentTab === 'month') {
-                    product1 = l1MonthProduct.value || '未填写';
-                    date1 = l1MonthDate.value || '未填写';
-                    expire1 = l1MonthResult.value || '#VALUE！';
-                } else {
-                    product1 = l1DayProduct.value || '未填写';
-                    date1 = l1DayDate.value || '未填写';
-                    expire1 = l1DayResult.value || '#VALUE！';
-                }
-                darkProduct1.textContent = product1;
-                darkDate1.textContent = date1;
-                darkExpire1.textContent = expire1;
+                // 生产线1
+                darkProduct1.textContent = l1Product.value || '未填写';
+                darkDate1.textContent = l1Date.value || '未填写';
+                darkExpire1.textContent = l1Result.value || '#VALUE！';
 
-                // 生产线2 数据
+                // 生产线2
                 if (isDualLine) {
-                    let product2, date2, expire2;
-                    if (currentTab === 'month') {
-                        product2 = l2MonthProduct.value || '未填写';
-                        date2 = l2MonthDate.value || '未填写';
-                        expire2 = l2MonthResult.value || '#VALUE！';
-                    } else {
-                        product2 = l2DayProduct.value || '未填写';
-                        date2 = l2DayDate.value || '未填写';
-                        expire2 = l2DayResult.value || '#VALUE！';
-                    }
-                    darkProduct2.textContent = product2;
-                    darkDate2.textContent = date2;
-                    darkExpire2.textContent = expire2;
+                    darkProduct2.textContent = l2Product.value || '未填写';
+                    darkDate2.textContent = l2Date.value || '未填写';
+                    darkExpire2.textContent = l2Result.value || '#VALUE！';
                 }
             }
 
@@ -648,8 +579,6 @@
                 updateDarkDisplay();
                 darkMode.classList.add('active');
                 resetDarkMouseTimer();
-
-                // 进入全屏
                 requestFullscreen(darkMode).catch(() => {});
             }
 
@@ -681,7 +610,6 @@
                 if (darkMode.classList.contains('active')) resetDarkMouseTimer();
             }, { passive: true });
 
-            // 监听退出全屏（ESC等）
             function onFullscreenChange() {
                 if (!isFullscreen() && darkMode.classList.contains('active')) {
                     darkMode.classList.remove('active');
@@ -702,9 +630,8 @@
                     darkCard1.classList.remove('single');
                     dualToggleBtn.classList.add('active');
                     dualToggleBtn.textContent = '关闭第二条生产线';
-                    // 同步第二条生产线的日期
-                    if (!l2MonthDate.value) l2MonthDate.value = getTodayStr();
-                    if (!l2DayDate.value) l2DayDate.value = getTodayStr();
+                    if (!l2Date.value) l2Date.value = getTodayStr();
+                    updateLineResult(2);
                 } else {
                     line2Container.style.display = 'none';
                     darkCard2.style.display = 'none';
@@ -713,27 +640,18 @@
                     dualToggleBtn.classList.remove('active');
                     dualToggleBtn.textContent = '启用第二条生产线';
                 }
-                updateAllResults();
+                updateDarkDisplay();
             });
 
             // ---------- 事件绑定 ----------
-            // 所有输入变化时重新计算
-            const allInputs = [
-                l1MonthProduct, l1MonthDate, l1MonthValue,
-                l1DayProduct, l1DayDate, l1DayValue,
-                l2MonthProduct, l2MonthDate, l2MonthValue,
-                l2DayProduct, l2DayDate, l2DayValue
-            ];
-            allInputs.forEach(input => {
+            [l1Product, l1Date, l1Value, l2Product, l2Date, l2Value].forEach(input => {
                 input.addEventListener('input', updateAllResults);
                 input.addEventListener('change', updateAllResults);
             });
 
-            // 按钮事件
             darkBtn.addEventListener('click', showDarkMode);
             closeDarkBtn.addEventListener('click', hideDarkMode);
 
-            // 页面焦点恢复时重新同步
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) syncSystemDate();
             });
@@ -742,10 +660,10 @@
             // ---------- 初始化 ----------
             function init() {
                 const today = getTodayStr();
-                l1MonthDate.value = today;
-                l1DayDate.value = today;
+                l1Date.value = today;
                 lastAutoSetDate = today;
-                // 默认单线模式，第二条产线隐藏
+                setLineMode(1, 'month');
+                setLineMode(2, 'month');
                 isDualLine = false;
                 line2Container.style.display = 'none';
                 darkCard2.style.display = 'none';
@@ -754,7 +672,7 @@
                 dualToggleBtn.classList.remove('active');
                 dualToggleBtn.textContent = '启用第二条生产线';
 
-                switchTab('month');
+                updateAllResults();
                 setInterval(syncSystemDate, 500);
             }
 
